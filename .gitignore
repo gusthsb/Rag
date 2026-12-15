@@ -1,0 +1,39 @@
+data/
+moulinette
+moulinette-*
+
+models/
+.cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+.venv
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Packaging / build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# OS / IDE files
+.DS_Store
+.vscode/
+.idea/
+.env
