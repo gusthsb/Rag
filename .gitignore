@@ -10,13 +10,11 @@ models/
 *.pth
 *.onnx
 
-# Virtual environments
 .venv/
 venv/
 ENV/
 .venv
 
-# Python bytecode and caches
 __pycache__/
 *.py[cod]
 *$py.class
@@ -26,14 +24,10 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Packaging / build artifacts
 build/
 dist/
 *.egg-info/
 .eggs/
 
-# OS / IDE files
-.DS_Store
 .vscode/
-.idea/
 .env
