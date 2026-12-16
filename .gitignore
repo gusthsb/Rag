@@ -13,7 +13,6 @@ models/
 .venv/
 venv/
 ENV/
-.venv
 
 __pycache__/
 *.py[cod]
