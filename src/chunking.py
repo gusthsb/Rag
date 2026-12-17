@@ -83,7 +83,6 @@ def _trim_whitespace_span(
     if not sub.strip():
         return start, start
 
-    # Trim leading empty lines (keep indentation on the first non-empty line)
     pos = 0
     while pos < len(sub):
         nl = sub.find("\n", pos)
@@ -93,7 +92,6 @@ def _trim_whitespace_span(
             break
         pos = nl + 1
 
-    # Trim trailing whitespace/newlines
     rpos = len(sub)
     while rpos > pos and sub[rpos - 1] in " \t\r\n":
         rpos -= 1
@@ -135,7 +133,6 @@ def _find_split_point(
     if sgl_nl != -1:
         return window_start + sgl_nl + 1
 
-    # Try any newline even in the first half before cutting mid-line
     any_nl = window.rfind("\n", 1)
     if any_nl != -1 and any_nl >= max(1, span_len // 4):
         return window_start + any_nl + 1
