@@ -2,6 +2,8 @@
 
 import sys
 
+from src.indexer import CorpusIndexer
+
 
 class RagCLI:
     """Expose indexing, retrieval, answer generation, and evaluation CLIs."""
@@ -19,10 +21,21 @@ class RagCLI:
             corpus_dir: Directory containing raw source files.
             index_dir: Directory where processed index files are saved.
         """
-        print(
-            f"[index] Ready to implement (max_chunk_size={max_chunk_size}, "
-            f"corpus_dir={corpus_dir}, index_dir={index_dir})."
-        )
+        try:
+            chunk_limit = int(max_chunk_size)
+            indexer = CorpusIndexer(max_chunk_size=chunk_limit)
+            meta = indexer.build_and_save(
+                corpus_dir=str(corpus_dir),
+                index_dir=str(index_dir),
+                show_progress=True,
+            )
+            clean_dir = str(index_dir).rstrip("/")
+            print(
+                f"Ingestion complete! Indexed {meta.num_chunks} chunks "
+                f"under {clean_dir}/"
+            )
+        except (ValueError, TypeError, OSError) as exc:
+            print(f"Indexing error: {exc}", file=sys.stderr)
 
     def search(
         self,

@@ -37,6 +37,37 @@ class DocumentChunk(MinimalSource):
     chunk_type: str = "text"
 
 
+class IndexedChunkRecord(MinimalSource):
+    """Represent persisted metadata for an indexed chunk without raw text.
+
+    Attributes:
+        file_path: Corpus-relative path to the source file.
+        first_character_index: Starting 0-based character offset in the file.
+        last_character_index: Ending 0-based character offset in the file.
+        doc_len: Total number of lexical tokens indexed for this chunk.
+        chunk_type: Strategy identifier (`"python"` or `"markdown"`).
+    """
+
+    doc_len: int
+    chunk_type: str = "text"
+
+
+class BM25IndexMetadata(BaseModel):
+    """Represent corpus-level statistics persisted alongside the BM25 index.
+
+    Attributes:
+        num_chunks: Total number of chunks in the index.
+        avg_doc_len: Mean lexical token count across all indexed chunks.
+        max_chunk_size: Maximum character span used during chunking.
+        corpus_dir: Source corpus directory path used for ingestion.
+    """
+
+    num_chunks: int
+    avg_doc_len: float
+    max_chunk_size: int
+    corpus_dir: str
+
+
 class UnansweredQuestion(BaseModel):
     """Represent an unanswered question in a RAG dataset.
 
